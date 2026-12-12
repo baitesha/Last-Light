@@ -1,3 +1,14 @@
+
+const trees = [];
+
+// Generate tree positions once
+for (let i = 0; i < 65; i++) {
+    trees.push({
+        x: Math.random() * 760,
+        y: Math.random() * 440
+    });
+}
+
 export function drawWorld(ctx) {
     // Forest background
     ctx.fillStyle = "#263d29";
@@ -11,23 +22,37 @@ export function drawWorld(ctx) {
         }
     }
 
-    // Trees
-    for (let x = 30; x < 800; x += 100) {
-        for (let y = 30; y < 500; y += 100) {
-            drawTree(ctx, x, y);
-        }
+    // Draw trees
+    for (const tree of trees) {
+        drawTree(ctx, tree.x, tree.y);
     }
 }
 
+// Draw one tree
 function drawTree(ctx, x, y) {
+    // Tree shadow
+    ctx.fillStyle = "#17251a";
+    ctx.fillRect(x - 5, y + 28, 50, 30);
+
     // Tree trunk
-    ctx.fillStyle = "#493525";
-    ctx.fillRect(x + 12, y + 20, 12, 30);
+    ctx.fillStyle = "#65452f";
+    ctx.fillRect(x + 13, y + 25, 14, 35);
 
-    // Tree leaves
-    ctx.fillStyle = "#14271c";
-    ctx.fillRect(x, y, 36, 35);
+    // Dark leaves
+    ctx.fillStyle = "#193b25";
+    ctx.fillRect(x, y, 40, 38);
 
-    ctx.fillStyle = "#203b25";
-    ctx.fillRect(x + 5, y - 8, 26, 30);
+    // Main leaves
+    ctx.fillStyle = "#285536";
+    ctx.fillRect(x + 5, y - 8, 30, 40);
+
+    // Light details
+    ctx.fillStyle = "#477b45";
+    ctx.fillRect(x + 9, y, 8, 8);
+    ctx.fillRect(x + 24, y + 12, 7, 7);
+
+    // Additional leaf details
+    ctx.fillStyle = "#356943";
+    ctx.fillRect(x + 18, y - 3, 7, 8);
+    ctx.fillRect(x + 3, y + 17, 8, 6);
 }
