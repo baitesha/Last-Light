@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 * {
@@ -72,4 +71,42 @@ button:hover {
     bottom: 25px;
     font-size: 8px;
     color: #8a9b7a;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #101a18;
+    gap: 20px;
+}
+
+.game-header {
+    width: min(800px, 100%);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 9px;
+    color: #a6bb8c;
+}
+
+canvas {
+    width: min(800px, 100%);
+    height: auto;
+    border: 4px solid #82966b;
+    image-rendering: pixelated;
+    background: #172b24;
+}
+
+.controls {
+    font-size: 8px;
+    color: #8a9b7a;
+    text-align: center;
 }

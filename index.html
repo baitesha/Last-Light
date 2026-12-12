@@ -1,19 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAST LIGHT</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <main class="menu">
+    <main class="menu" id="menu">
         <p class="subtitle">A PIXEL ADVENTURE GAME</p>
-
         <h1>LAST LIGHT</h1>
-
         <p class="description">THE FOREST IS NOT EMPTY...</p>
 
         <div class="buttons">
@@ -24,6 +21,17 @@
         <p class="bottom-text">WASD TO MOVE • SURVIVE THE NIGHT</p>
     </main>
 
-    <script src="script.js"></script>
+    <section id="game" class="game hidden">
+        <div class="game-header">
+            <span>LAST LIGHT</span>
+            <span>DAY 1 — 11:47 PM</span>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+        <p class="controls">WASD / ARROWS — MOVE | ESC — MENU</p>
+    </section>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
