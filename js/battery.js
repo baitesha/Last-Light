@@ -26,38 +26,43 @@ export function getLightRadius() {
     return 120 * (battery.charge / 100);
 }
 
-
 export function drawBattery(ctx) {
     ctx.save();
 
-    // HUD background
-    ctx.fillStyle = "rgba(10, 15, 12, 0.85)";
-    ctx.fillRect(15, 15, 190, 65);
+    const x = 15;
+    const y = 15;
 
-    // Battery text
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "14px monospace";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
+    // Battery outline
+    ctx.strokeStyle = "#c4cec0";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, 36, 16);
 
-    ctx.fillText(
-        "BATTERY: " + Math.ceil(battery.charge) + "%",
-        25, 25
-    );
+    // Battery terminal
+    ctx.fillStyle = "#c4cec0";
+    ctx.fillRect(x + 37, y + 5, 4, 6);
 
-    // Empty battery bar
-    ctx.fillStyle = "#303b30";
-    ctx.fillRect(25, 48, 170, 16);
-
-    // Current charge
+    // Battery charge
     ctx.fillStyle = battery.charge > 25
         ? "#83b85c"
         : "#d94b4b";
 
     ctx.fillRect(
-        25, 48,
-        170 * battery.charge / 100,
-        16
+        x + 3,
+        y + 3,
+        30 * battery.charge / 100,
+        10
+    );
+
+    // Percentage
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "12px monospace";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+
+    ctx.fillText(
+        Math.ceil(battery.charge) + "%",
+        x + 48,
+        y + 8
     );
 
     ctx.restore();

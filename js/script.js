@@ -4,6 +4,7 @@ import { drawWorld, drawForeground } from "./world.js";
 import { drawLighting } from "./lighting.js";
 import { keys, setupControls } from "./controls.js";
 import { updateBattery, resetBattery, drawBattery } from "./battery.js";
+import { resetItems, updateItems, drawItems, drawItemPrompt } from "./items.js";
 
 const menu = document.getElementById("menu");
 const game = document.getElementById("game");
@@ -24,25 +25,30 @@ function startGame() {
 
     resetPlayer();
     resetBattery();
+    resetItems();
+
     drawGame();
 }
+
 function showCredits() {
     alert("LAST LIGHT\nCreated for Hack Club");
 }
 
 function drawGame() {
     drawWorld(ctx);
+    drawItems(ctx, player);
     drawPlayer(ctx);
     drawForeground(ctx, player);
     drawLighting(ctx, player);
-
-    // Battery HUD
+    drawItemPrompt(ctx, player);
     drawBattery(ctx);
 }
 
 function updateGame(deltaTime) {
     updatePlayer(keys);
     updateBattery(deltaTime);
+    updateItems(player, keys);
+
     drawGame();
 }
 
